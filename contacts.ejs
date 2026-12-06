@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">PhoneBook &amp; Lookup</h1>
+            <nav class="nav-links">
+                <a href="/">Phone Lookup</a>
+                <a href="/contacts" class="active">Contacts</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Add New Contact</h2>
+            <form action="/contacts/add" method="POST" class="contact-form">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-row">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+13014051000" required>
+                </div>
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="jane@example.com">
+                </div>
+                <div class="form-row">
+                    <label for="notes">Notes</label>
+                    <input type="text" id="notes" name="notes" placeholder="Optional notes">
+                </div>
+                <button type="submit">Add Contact</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <div class="section-header">
+                <h2>Saved Contacts (<%= contacts.length %>)</h2>
+                <% if (contacts.length > 0) { %>
+                    <form action="/contacts/clear" method="POST">
+                        <button type="submit" class="btn-danger">Clear All</button>
+                    </form>
+                <% } %>
+            </div>
+
+            <% if (contacts.length === 0) { %>
+                <p class="subtitle">No contacts saved yet. Add one above or look up a number on the <a href="/">Phone Lookup</a> page.</p>
+            <% } else { %>
+                <table class="contacts-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Line Type</th>
+                            <th>Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% contacts.forEach(contact => { %>
+                            <tr>
+                                <td><%= contact.name %></td>
+                                <td><%= contact.phone %></td>
+                                <td><%= contact.email || "-" %></td>
+                                <td><%= contact.lineType || "-" %></td>
+                                <td><%= contact.notes || "-" %></td>
+                                <td>
+                                    <form action="/contacts/delete/<%= contact._id %>" method="POST">
+                                        <button type="submit" class="btn-danger btn-small">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

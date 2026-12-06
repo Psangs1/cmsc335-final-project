@@ -1,0 +1,27 @@
+{
+  "name": "cmsc335-final-project",
+  "version": "1.0.0",
+  "description": "",
+  "homepage": "https://github.com/Psangs1/cmsc335-final-project#readme",
+  "bugs": {
+    "url": "https://github.com/Psangs1/cmsc335-final-project/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Psangs1/cmsc335-final-project.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.2"
+  }
+}
