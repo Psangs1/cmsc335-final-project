@@ -6,7 +6,7 @@
     <title>Lookup Results</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -23,9 +23,10 @@
     <main class="container">
         <section class="card">
             <h2>Lookup Results for <%= searchedNumber %></h2>
+            <% if (formattedPhone) { %>
             <ul class="result-list">
                 <li><strong>Valid:</strong> <%= lookupResult.valid %></li>
-                <li><strong>Number:</strong> <%= lookupResult.international_format %></li>
+                <li><strong>Number:</strong> <%= formattedPhone %></li>
                 <li><strong>Country:</strong> <%= lookupResult.country_name %> (<%= lookupResult.country_code %>)</li>
                 <li><strong>Location:</strong> <%= lookupResult.location %></li>
                 <li><strong>Line Type:</strong> <%= lookupResult.line_type %></li>
@@ -33,7 +34,7 @@
 
             <form action="/contacts/add" method="POST" class="save-contact-form">
                 <h3>Save to Contacts</h3>
-                <input type="hidden" name="phone" value="<%= lookupResult.international_format %>">
+                <input type="hidden" name="phone" value="<%= formattedPhone %>">
                 <input type="hidden" name="country" value="<%= lookupResult.country_name %>">
                 <input type="hidden" name="lineType" value="<%= lookupResult.line_type %>">
 
@@ -51,6 +52,11 @@
                 </div>
                 <button type="submit" class="btn-secondary">Save Contact</button>
             </form>
+            <% } else if (lookupResult?.valid === false) { %>
+                <p>Invalid Phone Number. Enter a valid phone number with its country code and try again.</p>
+            <% } else { %>
+                <p>The lookup service could not verify this number. Please try again.</p>
+            <% } %>
 
             <p><a href="/">Look up another number</a></p>
         </section>

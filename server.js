@@ -13,7 +13,7 @@ const portNumber = process.argv[2] || process.env.PORT || 3000;
 const app = express();
 
 app.set("view engine", "ejs");
-app.set("views", __dirname);
+app.set("views", path.join(__dirname, "templates"));
 
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, "public")));
@@ -31,11 +31,16 @@ app.use(express.static(path.join(__dirname, "public")));
          const apiKey = process.env.NUMVERIFY_API_KEY;
          const url = `http://apilayer.net/api/validate?access_key=${apiKey}&number=${encodeURIComponent(phone)}`;
          const response = await fetch(url);
-         const data = await response.json();
+         const lookupResult = response.ok ? await response.json() : null;
+         const formattedPhone = lookupResult?.valid === true &&
+            typeof lookupResult.international_format === "string"
+            ? lookupResult.international_format.trim()
+            : "";
 
          res.render("lookup-result", {
-            lookupResult: data,
+            lookupResult,
             searchedNumber: phone,
+            formattedPhone,
          });
       });
 
@@ -47,9 +52,14 @@ app.use(express.static(path.join(__dirname, "public")));
       });
 
       contactsRouter.post("/add", async (req, res) => {
+         const phone = typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
+         if (!phone) {
+            return res.status(400).send("A phone number is required.");
+         }
+
          await Contact.create({
             name: req.body.name,
-            phone: req.body.phone,
+            phone,
             email: req.body.email,
             notes: req.body.notes,
             country: req.body.country,

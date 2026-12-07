@@ -6,7 +6,7 @@
     <title>Phone Number Lookup</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
@@ -23,10 +23,16 @@
     <main class="container">
         <section class="card">
             <h2>Phone Number Lookup</h2>
-            <p class="subtitle">Enter a phone number with country code (e.g., <code>+14158586273</code> or <code>13014051000</code>) to verify it and look up location and line type details.</p>
+            <p class="subtitle">Enter a phone number with country code to verify it and look up location and line type details.<br><br>
+                <strong>Examples:</strong> <br> </p>
+                <ul>
+                    <li>14158586273</li>
+                    <li>+13014051000</li>
+                </ul>
+            
 
             <form action="/lookup" method="POST" class="lookup-form">
-                <label for="phone">Phone Number</label>
+                <label for="phone">Enter Phone Number</label>
                 <div class="input-group">
                     <input
                         type="tel"

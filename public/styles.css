@@ -1,0 +1,87 @@
+body {
+    background-color: #f3f6fa;
+    border: 2px solid black;
+    color: black;
+    font-family: "Lora", serif;
+    font-optical-sizing: auto;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 400;
+    margin: 1.5rem auto;
+    max-width: 44rem;
+    padding: 1rem;
+}
+
+
+
+.nav-container, .container {
+    max-width: 48rem;
+    margin: 0 auto;
+    
+}
+
+
+.nav-links a {
+    background-color: #fff;
+    border: 1px solid black;
+    border-radius: 0.2rem;
+    color: black;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    background-color: #e2e8f0;
+}
+
+.nav-links a.active {
+    background-color: black;
+    color: #fff;
+}
+
+.nav-links a.active:hover {
+    background-color: #374151;
+}
+
+.card {
+    background-color: #fff;
+    margin-top: 1rem;
+    padding: 1rem;
+}
+
+.contacts-page {
+    max-width: 65rem;
+    width: calc(100% - 2rem);
+}
+
+.contacts-page .nav-container, .contacts-page .container {
+    max-width: none;
+}
+
+.contacts-page .section-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+}
+
+.contacts-table {
+    text-align: center;
+    width: 100%;
+}
+
+.contacts-page .btn-danger {
+    background-color: #ffffff;
+    border: 1px solid #000000;
+    border-radius: 0.5rem;
+    color: #000000;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+}
+
+.contacts-page .btn-danger:hover {
+    background-color: #a10c36;
+    border-color: #a10c36;
+    color: #fff;
+}

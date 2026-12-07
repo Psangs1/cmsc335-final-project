@@ -6,10 +6,10 @@
     <title>Contacts</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles.css">
 </head>
-<body>
+<body class="contacts-page">
     <header class="navbar">
         <div class="nav-container">
             <h1 class="logo">PhoneBook &amp; Lookup</h1>
@@ -22,29 +22,6 @@
 
     <main class="container">
         <section class="card">
-            <h2>Add New Contact</h2>
-            <form action="/contacts/add" method="POST" class="contact-form">
-                <div class="form-row">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" placeholder="Jane Doe" required>
-                </div>
-                <div class="form-row">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone" placeholder="+13014051000" required>
-                </div>
-                <div class="form-row">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" placeholder="jane@example.com">
-                </div>
-                <div class="form-row">
-                    <label for="notes">Notes</label>
-                    <input type="text" id="notes" name="notes" placeholder="Optional notes">
-                </div>
-                <button type="submit">Add Contact</button>
-            </form>
-        </section>
-
-        <section class="card">
             <div class="section-header">
                 <h2>Saved Contacts (<%= contacts.length %>)</h2>
                 <% if (contacts.length > 0) { %>
@@ -55,7 +32,7 @@
             </div>
 
             <% if (contacts.length === 0) { %>
-                <p class="subtitle">No contacts saved yet. Add one above or look up a number on the <a href="/">Phone Lookup</a> page.</p>
+                <p class="subtitle">No contacts saved yet.</p>
             <% } else { %>
                 <table class="contacts-table">
                     <thead>
