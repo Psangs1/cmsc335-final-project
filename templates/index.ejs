@@ -1,29 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang = "en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
     <title>Phone Number Lookup</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles.css">
+    <link rel = "preconnect" href = "https://fonts.googleapis.com">
+    <link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
+    <link href = "https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
+    <link rel = "stylesheet" href = "/styles.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="nav-container">
-            <h1 class="logo">PhoneBook &amp; Lookup</h1>
-            <nav class="nav-links">
-                <a href="/" class="active">Phone Lookup</a>
-                <a href="/contacts">Contacts</a>
+    <header class = "navbar">
+        <div class = "nav-container">
+            <h1 class = "logo">PhoneBook &amp; Lookup</h1>
+            <nav class = "nav-links">
+                <a href = "/" class = "active">Phone Lookup</a>
+                <a href = "/contacts">Contacts</a>
+                <a href = "/contacts/favorites">Favorites</a>
             </nav>
         </div>
     </header>
 
-    <main class="container">
-        <section class="card">
+    <main class = "container">
+        <section class = "card">
             <h2>Phone Number Lookup</h2>
-            <p class="subtitle">Enter a phone number with country code to verify it and look up location and line type details.<br><br>
+            <p class = "subtitle">Enter a phone number with country code to verify it and look up location and line type details.<br><br>
                 <strong>Examples:</strong> <br> </p>
                 <ul>
                     <li>14158586273</li>
@@ -31,17 +32,17 @@
                 </ul>
             
 
-            <form action="/lookup" method="POST" class="lookup-form">
-                <label for="phone">Enter Phone Number</label>
-                <div class="input-group">
+            <form action = "/lookup" method = "POST" class = "lookup-form">
+                <label for = "phone">Enter Phone Number</label>
+                <div class = "input-group">
                     <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        placeholder="e.g. 13014051000"
+                        type = "tel"
+                        id = "phone"
+                        name = "phone"
+                        placeholder = "e.g. 13014051000"
                         required
                     >
-                    <button type="submit">Lookup Number</button>
+                    <button type = "submit">Lookup Number</button>
                 </div>
             </form>
         </section>

@@ -30,6 +30,10 @@ const contactsSchema = new mongoose.Schema({
       default: () => Date.now(),
       immutable: true,
    },
+   favorite: {
+      type: Boolean,
+      default: false,
+   },
 });
 
 const Contact = mongoose.model("Contact", contactsSchema);

@@ -1,8 +1,8 @@
 **Submitted by**: Aryan Mistry (aryanm12)
 
-**Group Members:** Aryan Mistry (aryanm12), Parth Sangani (psangan1)
+**Group Members:** Aryan Mistry (aryanm12), Parth Sangani (psangan1), Jason Li (jli12354)
 
-**App Description:** Allow used to look up/ varify phone numbers and add them a contact list 
+**App Description:** Allow users to lookup/verify phone numbers and add them to a contact list. Allow users to favorite contacts and see their favorites.
 
 **YouTube Video Link:** 
 

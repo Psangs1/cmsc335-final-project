@@ -51,6 +51,11 @@ app.use(express.static(path.join(__dirname, "public")));
          res.render("contacts", { contacts });
       });
 
+      contactsRouter.get("/favorites", async (req, res) => {
+         const favorites = await Contact.find({favorite: true});
+         res.render("favorites", { favorites });
+      });
+
       contactsRouter.post("/add", async (req, res) => {
          const phone = typeof req.body?.phone === "string" ? req.body.phone.trim() : "";
          if (!phone) {
@@ -78,11 +83,19 @@ app.use(express.static(path.join(__dirname, "public")));
          res.redirect("/contacts");
       });
 
+      contactsRouter.post("/favorites/:id", async (req, res) => {
+         const favorite = await Contact.findById(req.params.id);
+         favorite.favorite = !favorite.favorite;
+         await favorite.save();
+         res.redirect(req.body.redir);
+      });
+
       app.use("/contacts", contactsRouter);
 
       app.listen(portNumber, () => {
          console.log(`Server running on port ${portNumber}`);
       });
+      
    } catch (err) {
       console.error(err);
    }

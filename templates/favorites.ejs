@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1.0">
+    <title>Favorites</title>
+    <link rel = "preconnect" href = "https://fonts.googleapis.com">
+    <link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
+    <link href = "https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
+    <link rel = "stylesheet" href = "/styles.css">
+</head>
+<body class = "contacts-page">
+    <header class = "navbar">
+        <div class = "nav-container">
+            <h1 class = "logo">PhoneBook &amp; Lookup</h1>
+            <nav class = "nav-links">
+                <a href = "/">Phone Lookup</a>
+                <a href = "/contacts">Contacts</a>
+                <a href = "/contacts/favorites" class = "active">Favorites</a>
+            </nav>
+        </div> 
+    </header>
+
+    <main class = "container">
+        <section class = "card">
+            <div class = "section-header">
+                <h2>Favorited Contacts (<%= favorites.length %>)</h2>
+            </div>
+
+            <% if (favorites.length === 0) { %>
+                <p class = "subtitle">No favorites saved yet.</p>
+
+            <% } else { %>
+                <table class = "contacts-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Line Type</th>
+                            <th>Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% favorites.forEach(favorite => { %>
+                            <tr>
+                                <td><%= favorite.name %></td>
+                                <td><%= favorite.phone %></td>
+                                <td><%= favorite.email || "-" %></td>
+                                <td><%= favorite.lineType || "-" %></td>
+                                <td><%= favorite.notes || "-" %></td>
+                                <td>
+                                    <form action = "/contacts/favorites/<%= favorite._id %>" method = "POST">
+                                        <input type = "hidden" name = "redir" value = "/contacts/favorites">
+                                        <button type = "submit" class = "btn-danger btn-small">Remove</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

@@ -12,14 +12,11 @@ body {
     padding: 1rem;
 }
 
-
-
 .nav-container, .container {
     max-width: 48rem;
     margin: 0 auto;
     
 }
-
 
 .nav-links a {
     background-color: #fff;
