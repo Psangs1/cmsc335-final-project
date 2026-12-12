@@ -85,8 +85,12 @@ app.use(express.static(path.join(__dirname, "public")));
 
       contactsRouter.post("/favorites/:id", async (req, res) => {
          const favorite = await Contact.findById(req.params.id);
-         favorite.favorite = !favorite.favorite;
-         await favorite.save();
+
+         if (favorite) {
+            favorite.favorite = !favorite.favorite;
+            await favorite.save();
+         }
+         
          res.redirect(req.body.redir);
       });
 

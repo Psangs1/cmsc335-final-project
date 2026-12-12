@@ -6,13 +6,13 @@
     <title>Lookup Results</title>
     <link rel = "preconnect" href = "https://fonts.googleapis.com">
     <link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
-    <link href = "https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
+    <link href = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
     <link rel = "stylesheet" href = "/styles.css">
 </head>
 <body>
-    <header class = "navbar">
+    <header>
         <div class = "nav-container">
-            <h1 class = "logo">PhoneBook &amp; Lookup</h1>
+            <h1>PhoneBook &amp; Lookup</h1>
             <nav class = "nav-links">
                 <a href = "/" class = "active">Phone Lookup</a>
                 <a href = "/contacts">Contacts</a>
@@ -25,7 +25,7 @@
         <section class = "card">
             <h2>Lookup Results for <%= searchedNumber %></h2>
             <% if (formattedPhone) { %>
-            <ul class = "result-list">
+            <ul>
                 <li><strong>Valid:</strong> <%= lookupResult.valid %></li>
                 <li><strong>Number:</strong> <%= formattedPhone %></li>
                 <li><strong>Country:</strong> <%= lookupResult.country_name %> (<%= lookupResult.country_code %>)</li>
@@ -33,25 +33,25 @@
                 <li><strong>Line Type:</strong> <%= lookupResult.line_type %></li>
             </ul>
 
-            <form action = "/contacts/add" method = "POST" class = "save-contact-form">
+            <form action = "/contacts/add" method = "POST">
                 <h3>Save to Contacts</h3>
                 <input type = "hidden" name = "phone" value = "<%= formattedPhone %>">
                 <input type = "hidden" name = "country" value = "<%= lookupResult.country_name %>">
                 <input type = "hidden" name = "lineType" value = "<%= lookupResult.line_type %>">
 
-                <div class = "form-row">
+                <div>
                     <label for = "name">Contact Name</label>
                     <input type = "text" id = "name" name = "name" placeholder = "Enter name" required>
                 </div>
-                <div class = "form-row">
+                <div>
                     <label for = "email">Email (optional)</label>
                     <input type = "email" id = "email" name = "email" placeholder = "name@example.com">
                 </div>
-                <div class = "form-row">
+                <div>
                     <label for = "notes">Notes (optional)</label>
                     <input type = "text" id = "notes" name = "notes" placeholder = "e.g. Work, Friend">
                 </div>
-                <button type = "submit" class = "btn-secondary">Save Contact</button>
+                <button type = "submit">Save Contact</button>
             </form>
             <% } else if (lookupResult?.valid === false) { %>
                 <p>Invalid Phone Number. Enter a valid phone number with its country code and try again.</p>

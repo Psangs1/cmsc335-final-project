@@ -6,13 +6,13 @@
     <title>Phone Number Lookup</title>
     <link rel = "preconnect" href = "https://fonts.googleapis.com">
     <link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
-    <link href = "https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
+    <link href = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
     <link rel = "stylesheet" href = "/styles.css">
 </head>
 <body>
-    <header class = "navbar">
+    <header>
         <div class = "nav-container">
-            <h1 class = "logo">PhoneBook &amp; Lookup</h1>
+            <h1>PhoneBook &amp; Lookup</h1>
             <nav class = "nav-links">
                 <a href = "/" class = "active">Phone Lookup</a>
                 <a href = "/contacts">Contacts</a>
@@ -24,7 +24,7 @@
     <main class = "container">
         <section class = "card">
             <h2>Phone Number Lookup</h2>
-            <p class = "subtitle">Enter a phone number with country code to verify it and look up location and line type details.<br><br>
+            <p>Enter a phone number with country code to verify it and look up location and line type details.<br><br>
                 <strong>Examples:</strong> <br> </p>
                 <ul>
                     <li>14158586273</li>
@@ -32,9 +32,9 @@
                 </ul>
             
 
-            <form action = "/lookup" method = "POST" class = "lookup-form">
+            <form action = "/lookup" method = "POST">
                 <label for = "phone">Enter Phone Number</label>
-                <div class = "input-group">
+                <div>
                     <input
                         type = "tel"
                         id = "phone"

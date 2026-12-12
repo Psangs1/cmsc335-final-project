@@ -67,7 +67,7 @@ body {
     width: 100%;
 }
 
-.contacts-page .btn-danger {
+.contacts-page .button-danger {
     background-color: #ffffff;
     border: 1px solid #000000;
     border-radius: 0.5rem;
@@ -77,7 +77,7 @@ body {
     padding: 0.2rem 0.5rem;
 }
 
-.contacts-page .btn-danger:hover {
+.contacts-page .button-danger:hover {
     background-color: #a10c36;
     border-color: #a10c36;
     color: #fff;

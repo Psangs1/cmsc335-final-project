@@ -6,13 +6,13 @@
     <title>Contacts</title>
     <link rel = "preconnect" href = "https://fonts.googleapis.com">
     <link rel = "preconnect" href = "https://fonts.gstatic.com" crossorigin>
-    <link href = "https://fonts.googleapis.com/css2?family=Hibur+Mono&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
+    <link href = "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel = "stylesheet">
     <link rel = "stylesheet" href = "/styles.css">
 </head>
 <body class = "contacts-page">
-    <header class = "navbar">
+    <header>
         <div class = "nav-container">
-            <h1 class = "logo">PhoneBook &amp; Lookup</h1>
+            <h1>PhoneBook &amp; Lookup</h1>
             <nav class = "nav-links">
                 <a href = "/">Phone Lookup</a>
                 <a href = "/contacts" class = "active">Contacts</a>
@@ -27,13 +27,13 @@
                 <h2>Saved Contacts (<%= contacts.length %>)</h2>
                 <% if (contacts.length > 0) { %>
                     <form action = "/contacts/clear" method = "POST">
-                        <button type = "submit" class = "btn-danger">Clear All</button>
+                        <button type = "submit" class = "button-danger">Clear All</button>
                     </form>
                 <% } %>
             </div>
 
             <% if (contacts.length === 0) { %>
-                <p class = "subtitle">No contacts saved yet.</p>
+                <p>No contacts saved yet.</p>
             <% } else { %>
                 <table class = "contacts-table">
                     <thead>
@@ -43,6 +43,7 @@
                             <th>Email</th>
                             <th>Line Type</th>
                             <th>Notes</th>
+                            <th>Favorite</th>
                             <th>Action</th>
                         </tr>
                     </thead>
@@ -57,10 +58,12 @@
                                 <td>
                                     <form action = "/contacts/favorites/<%= contact._id %>" method = "POST">
                                         <input type = "hidden" name = "redir" value = "/contacts">
-                                        <button type = "submit" class = "btn-small"><%= contact.favorite ? "★" : "☆" %></button>
+                                        <button type = "submit"><%= contact.favorite ? "★" : "☆" %></button>
                                     </form>
+                                </td>
+                                <td>
                                     <form action = "/contacts/delete/<%= contact._id %>" method = "POST">
-                                        <button type = "submit" class = "btn-danger btn-small">Delete</button>
+                                        <button type = "submit" class = "button-danger">Delete</button>
                                     </form>
                                 </td>
                             </tr>
