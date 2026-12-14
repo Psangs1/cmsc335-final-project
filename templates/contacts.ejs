@@ -27,7 +27,7 @@
                 <h2>Saved Contacts (<%= contacts.length %>)</h2>
                 <% if (contacts.length > 0) { %>
                     <form action = "/contacts/clear" method = "POST">
-                        <button type = "submit" class = "button-danger">Clear All</button>
+                        <button type = "submit" class = "delete">Clear All</button>
                     </form>
                 <% } %>
             </div>
@@ -63,7 +63,7 @@
                                 </td>
                                 <td>
                                     <form action = "/contacts/delete/<%= contact._id %>" method = "POST">
-                                        <button type = "submit" class = "button-danger">Delete</button>
+                                        <button type = "submit" class = "delete">Delete</button>
                                     </form>
                                 </td>
                             </tr>
