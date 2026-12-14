@@ -1,4 +1,4 @@
-**Submitted by**: Aryan Mistry (aryanm12)
+**Submitted by**:
 
 **Group Members:** Aryan Mistry (aryanm12), Parth Sangani (psangan1), Jason Li (jli12354)
 
@@ -8,6 +8,6 @@
 
 **APIs:** NumVerify - https://numverify.com/
 
-**Contact Email:** aryanm12@terpmail.umd.edu
+**Contact Email:** 
 
 **Deployed App Link:** https://cmsc335-final-project-9fof.onrender.com/
