@@ -4,7 +4,7 @@
 
 **App Description:** Allow users to lookup/verify phone numbers and add them to a contact list. Allow users to favorite contacts and see their favorites.
 
-**YouTube Video Link:** https://www.youtube.com/watch?v=kzdyEQJuKL4 (Doesn't work use file sent through Contact Email)
+**YouTube Video Link:** https://www.youtube.com/watch?v=kzdyEQJuKL4 (Doesn't work use file sent by Contact Email)
 
 **APIs:** NumVerify - https://numverify.com/
 
